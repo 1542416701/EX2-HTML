@@ -5,220 +5,279 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shinchan: Shiro and the Coal Town</title>
     <style>
-        /* 全局样式 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Times New Roman", serif;
-            line-height: 1.5;
-        }
         body {
             max-width: 1200px;
             margin: 0 auto;
             padding: 10px;
-            background-color: #fff;
-            color: #000;
+            background-color: #f9f9f9;
+            color: #333;
+            font-family: "Times New Roman", serif;
+            line-height: 1.5;
         }
-        /* 双横幅左右布局 - 核心优化 */
+
         .banner-container {
             display: flex;
             justify-content: space-between;
-            align-items: stretch;
             width: 100%;
-            margin-bottom: 10px;
+            margin-bottom: 20px;
         }
+
         .banner-left, .banner-right {
-            width: 49%; /* 左右各占一半，留1%间距 */
+            width: 49%;
             height: auto;
         }
-        /* 导航链接 */
+
         .nav-links {
             text-align: center;
-            margin: 15px 0;
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 8px;
         }
+
         .nav-links a {
-            color: #0000ee;
-            text-decoration: underline;
-            margin: 0 10px;
+            color: #d9534f;
+            text-decoration: none;
+            margin: 0 15px;
             font-size: 18px;
+            font-weight: bold;
+            transition: color 0.3s;
         }
-        /* 游戏标题 */
+
+        .nav-links a:hover {
+            color: #000;
+            text-decoration: underline;
+        }
+
         .game-title {
             text-align: center;
-            font-size: 28px;
+            font-size: 32px;
             font-weight: bold;
             margin: 20px 0 10px;
+            color: #d9534f;
+            text-transform: uppercase;
         }
+
         .game-info {
             text-align: center;
             font-size: 16px;
             margin-bottom: 20px;
             font-style: italic;
         }
-        /* 视频区域（带封面+可播放） */
+
         .video-container {
             width: 100%;
             max-width: 800px;
-            margin: 0 auto 30px;
-            border: 2px solid #000;
+            margin: 0 auto 40px;
+            border: 4px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
         }
-        /* 视频播放器（原生HTML5，带封面+控制条） */
+
         video {
             width: 100%;
-            height: auto;
             display: block;
         }
-        /* 角色标题 */
+
         .characters-title {
             text-align: center;
-            font-size: 26px;
+            font-size: 28px;
             font-weight: bold;
             margin: 40px 0 20px;
+            text-decoration: underline;
         }
-        /* 角色卡片布局 */
+
         .characters-container {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: 1fr 1fr 1fr;
             gap: 20px;
             margin: 20px 0 40px;
         }
+
         .character-card {
             text-align: center;
-            padding: 10px;
+            padding: 15px;
+            background-color: #fff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: transform 0.3s;
         }
+
+        .character-card:hover {
+            transform: scale(1.05);
+            border-color: #d9534f;
+        }
+
         .character-card h3 {
             font-size: 18px;
             font-weight: bold;
-            margin-bottom: 10px;
+            color: #333;
         }
+
         .character-card img {
             width: 150px;
             height: auto;
             margin: 10px 0;
         }
+
         .character-card p {
             font-size: 14px;
-            max-width: 300px;
-            margin: 0 auto;
+            line-height: 1.5;
         }
-        /* 表单区域 */
+
         .form-section {
-            margin: 40px 0;
-            padding: 20px;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
         }
+
         .form-section h2 {
-            font-size: 24px;
+            text-align: center;
+            font-size: 26px;
             font-weight: bold;
             margin-bottom: 20px;
         }
+
+        .form-section h3 {
+            font-size: 20px;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+
         .form-group {
             margin: 15px 0;
+            display: flex;
+            flex-direction: column;
         }
+
         .form-group label {
             font-size: 16px;
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
+            margin-bottom: 8px;
+            font-weight: bold;
         }
-        .form-group input[type="text"],
-        .form-group input[type="email"],
+
+        .form-group input,
         .form-group select,
-        .form-group input[type="date"] {
-            padding: 3px;
-            font-size: 14px;
-            border: 1px solid #000;
-            width: 200px;
-        }
         .form-group textarea {
-            padding: 5px;
+            padding: 8px;
             font-size: 14px;
-            border: 1px solid #000;
-            width: 400px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: "Times New Roman", serif;
+        }
+
+        .form-group textarea {
             height: 100px;
-            resize: none;
         }
+
         .radio-group {
-            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-direction: row;
         }
+
         .radio-group input {
             margin-right: 5px;
-            margin-left: 15px;
         }
+
         button {
-            padding: 5px 15px;
-            font-size: 14px;
-            background-color: #fff;
-            border: 1px solid #000;
-            cursor: pointer;
-            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #d9534f;
+            color: #fff;
+            border: 2px solid #d9534f;
+            border-radius: 5px;
+            margin-top: 20px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #c9302c;
+            border-color: #c9302c;
+        }
+
+        @media (max-width: 768px) {
+            .banner-container {
+                flex-direction: column;
+            }
+            .banner-left, .banner-right {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .characters-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nav-links a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-  
     <div class="banner-container">
         <img src="images/banner-left.jpg" alt="Shinchan Banner Left" class="banner-left">
         <img src="images/banner-right.jpg" alt="Shinchan Banner Right" class="banner-right">
     </div>
 
-   
     <div class="nav-links">
         <a href="#game">Shinchan: Shiro and the Coal Town Game</a>
         <a href="#characters">Characters</a>
         <a href="#favorite">Who's your favorite?</a>
     </div>
 
-  
     <div id="game" class="game-title">Shinchan: Shiro and the Coal Town</div>
     <div class="game-info">(Available on: Nintendo Switch and Windows PC)</div>
 
-   
     <div class="video-container">
-     
         <video controls poster="images/video-cover.jpg">
-          
             <source src="images/shinchan-video.mp4" type="video/mp4">
-            
             Your browser does not support the video tag.
             <img src="images/video-cover.jpg" alt="Shiro and the Coal Town Video">
         </video>
     </div>
 
-  
     <div id="characters" class="characters-title">The Characters</div>
     <div class="characters-container">
-    
         <div class="character-card">
             <h3>Shinnosuke Nohara (Shinchan)</h3>
             <img src="images/shinchan.png" alt="Shinchan">
             <p>The mischievous 5-year-old protagonist known for his hilarious antics and love of choco chips.</p>
         </div>
-       
         <div class="character-card">
             <h3>Misae Nohara (Mom)</h3>
-            <img src="images/character-misae.webp"alt="Misae Nohara">
+            <img src="images/character-misae.webp" alt="Misae Nohara">
             <p>Shinchan’s short-tempered but loving mother, always trying to keep him in line.</p>
         </div>
-      
         <div class="character-card">
             <h3>Hiroshi Nohara (Dad)</h3>
             <img src="images/character-hiroshi.webp" alt="Hiroshi Nohara">
             <p>The laid-back father who works at a company and enjoys his evening beer.</p>
         </div>
-      
         <div class="character-card">
             <h3>Himawari (Sister)</h3>
             <img src="images/himawari.png" alt="Himawari">
             <p>The youngest of the Noharas. Loves shiny objects and brandname goods. Smiles sideways, like Shinchan.</p>
         </div>
-       
         <div class="character-card">
             <h3>Yukino Nohara (Shiro)</h3>
             <img src="images/shiro.png" alt="Shiro">
             <p>The family dog — small, fluffy, and sometimes the most sensible member of the household.</p>
         </div>
-        
         <div class="character-card">
             <h3>Toru Kazama</h3>
             <img src="images/character-toru-kazama.webp" alt="Toru Kazama">
@@ -226,13 +285,9 @@
         </div>
     </div>
 
-    
     <div id="favorite" class="form-section">
         <h2>Who's your favorite?</h2>
-        
-   
         <form action="#" method="post">
-           
             <div class="form-group">
                 <label>Who's your favorite character?</label>
                 <select name="fav-char" id="fav-char">
@@ -245,51 +300,43 @@
                 </select>
             </div>
 
-            <!-- 其他喜欢的角色 -->
             <div class="form-group">
                 <label>Character not in the list? Write their name below:</label>
                 <input type="text" name="other-char" id="other-char" placeholder="Enter character name">
             </div>
 
-            <!-- 喜欢的原因（文本域） -->
             <div class="form-group">
                 <label>Why do you like this character?</label>
                 <textarea name="reason" id="reason" placeholder="State your reasons in a couple of lines..."></textarea>
             </div>
 
-            <!-- 个人信息标题 -->
-            <h3 style="margin: 20px 0 10px; font-size: 20px;">Tell us a bit more about yourself</h3>
+            <h3>Tell us a bit more about yourself</h3>
 
-            <!-- 姓名 -->
             <div class="form-group">
                 <label>Your Name:</label>
                 <input type="text" name="name" id="name" placeholder="Enter your name">
             </div>
 
-            <!-- 性别单选框 -->
             <div class="form-group">
                 <label>Your Gender:</label>
                 <div class="radio-group">
                     <input type="radio" name="gender" id="male" value="male">
-                    <label for="male" style="display: inline;">Male</label>
+                    <label for="male">Male</label>
                     <input type="radio" name="gender" id="female" value="female">
-                    <label for="female" style="display: inline;">Female</label>
+                    <label for="female">Female</label>
                 </div>
             </div>
 
-            <!-- 出生日期 -->
             <div class="form-group">
                 <label>Your Date of Birth:</label>
                 <input type="text" name="dob" id="dob" placeholder="dd.mm.yyyy">
             </div>
 
-            <!-- 邮箱 -->
             <div class="form-group">
                 <label>Your Email:</label>
                 <input type="email" name="email" id="email" placeholder="Enter your email">
             </div>
 
-            <!-- 提交按钮 -->
             <button type="submit">Submit</button>
         </form>
     </div>
